@@ -1,11 +1,7 @@
-from django.urls import path
-from . import views
+from rest_framework.routers import DefaultRouter
+from .views import GradeViewSet
 
-urlpatterns =[
-    path("",views.grade_list),
-    path("<int:id>/",views.get_grade_by_id),
-    path("create_grade/",views.create_grade),
-    path("update_grade/<int:id>/",views.update_grade),
-    path("delete_grade/<int:id>/",views.delete_grade)
+router = DefaultRouter()
+router.register("", GradeViewSet, basename="grade")
 
-]
+urlpatterns = router.urls

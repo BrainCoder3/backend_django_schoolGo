@@ -1,10 +1,7 @@
-from django.urls import path
-from . import views
+from rest_framework.routers import DefaultRouter
+from .views import PaymentViewSet
 
-urlpatterns =[
-    path("",views.payment_list),
-    path("<int:id>/",views.get_payment_by_id),
-    path("create_payment/",views.create_payment),
-    path("update_payment/<int:id>/",views.update_payment),
-    path("delete_payment/<int:id>/",views.delete_payment)
-]
+router = DefaultRouter()
+router.register("", PaymentViewSet, basename="payment")
+
+urlpatterns = router.urls
