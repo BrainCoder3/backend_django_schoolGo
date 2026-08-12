@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from rest_framework.decorators import api_view
+
+from api.attendance.permissions import CanSeeAttendanceOrNot
 from .models import Attendance
 from rest_framework.response import Response
 from .serializers import AttendanceSerializer
@@ -45,6 +47,10 @@ from rest_framework import viewsets
 #     return Response(status=status.HTTP_204_NO_CONTENT)
 
 class AttendanceViewSet(viewsets.ModelViewSet):
-    queryset = Attendance.objects.all()
+    def get_queryset(self):
+        user = self.request.user
+        if user.role == "student" :
+            return Attendance.objects.filter(student__user =user)
+        return Attendance.objects.all()
     serializer_class =AttendanceSerializer
-    
+    permission_classes = [CanSeeAttendanceOrNot]
